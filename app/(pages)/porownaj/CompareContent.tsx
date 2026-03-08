@@ -27,7 +27,6 @@ export function CompareContent() {
       artisan: item.artisan,
       price: item.price,
       image: item.image,
-      quantity: 1,
     });
     toast.success(`${item.name} dodano do koszyka`);
   }

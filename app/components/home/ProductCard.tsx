@@ -15,14 +15,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ id, slug, name, artisan, price, image, verified, hero, className }: ProductCardProps) {
-  const Wrapper = slug ? Link : "div";
-  const wrapperProps = slug ? { href: `/produkty/${slug}` } : {};
-
-  return (
-    <Wrapper
-      {...(wrapperProps as Record<string, string>)}
-      className={`group relative flex flex-col overflow-hidden bg-[#141416] transition-all duration-500 hover:brightness-110 ${className ?? ""}`}
-    >
+  const classNameStr = `group relative flex flex-col overflow-hidden bg-[#141416] transition-all duration-500 hover:brightness-110 ${className ?? ""}`;
+  const children = (
+    <>
       <div className={`relative overflow-hidden bg-[#0a0a0b] ${hero ? "aspect-[3/4] md:aspect-auto md:min-h-[560px]" : "aspect-[4/3]"}`}>
         <img src={image} alt={name} className="h-full w-full object-cover transition-transform duration-700 will-change-transform group-hover:scale-105" />
         {/* gradient overlay */}
@@ -54,6 +49,20 @@ export function ProductCard({ id, slug, name, artisan, price, image, verified, h
           {price.toLocaleString("pl-PL")} PLN
         </p>
       </div>
-    </Wrapper>
+    </>
+  );
+
+  if (slug) {
+    return (
+      <Link href={`/produkty/${slug}`} className={classNameStr}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={classNameStr}>
+      {children}
+    </div>
   );
 }

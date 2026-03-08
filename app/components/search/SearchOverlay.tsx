@@ -19,6 +19,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   // Focus input when opened
   useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery("");
       setTimeout(() => inputRef.current?.focus(), 100);
     }
